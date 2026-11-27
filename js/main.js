@@ -57,6 +57,24 @@
     });
   });
 
+  // Typing animation (types, pauses, deletes, repeats)
+  var typed = document.getElementById('typed');
+  if (typed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var full = typed.getAttribute('data-text').replace(/&amp;/g, '&');
+    var i = 0, deleting = false;
+    typed.textContent = '';
+    (function tick() {
+      typed.textContent = full.slice(0, i);
+      var delay = deleting ? 35 : 75;
+      if (!deleting && i === full.length) { deleting = true; delay = 2200; }
+      else if (deleting && i === 0) { deleting = false; delay = 500; }
+      i += deleting ? -1 : 1;
+      if (i > full.length) i = full.length;
+      if (i < 0) i = 0;
+      setTimeout(tick, delay);
+    })();
+  }
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
