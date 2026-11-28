@@ -1,31 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cyan">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mohamed Elsayed Mohamed | Junior System Administrator &amp; IT Support – Kuwait</title>
-  <meta name="description" content="Portfolio of Mohamed Elsayed Mohamed — Junior System Administrator & IT Support in Kuwait: office networks, routers & switches, troubleshooting, CCNA, MCSA and AZ-900 training.">
-  <meta property="og:title" content="Mohamed Elsayed Mohamed | Junior System Administrator & IT Support">
-  <meta property="og:description" content="Junior System Administrator & IT Support in Kuwait — experience, projects, skills and contact.">
+  <title>Mohamed Elsayed Mohamed | System Administrator &amp; IT Support – Kuwait</title>
+  <meta name="description" content="Portfolio of Mohamed Elsayed Mohamed — System Administrator & IT Support in Kuwait: office networks, routers & switches, troubleshooting, CCNA, MCSA and AZ-900 training.">
+  <meta property="og:title" content="Mohamed Elsayed Mohamed | System Administrator & IT Support">
+  <meta property="og:description" content="System Administrator & IT Support in Kuwait — experience, projects, skills and contact.">
   <meta property="og:image" content="assets/photo.jpg">
-  <meta name="theme-color" content="#0f2238">
+  <meta name="theme-color" content="#050506">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/it.css">
 </head>
 <body>
+
+<!-- BOOT SCREEN -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-title">Mohamed.OS <span>v1.0</span> — system check</div>
+    <div class="boot-lines" id="boot-lines"></div>
+    <div class="boot-bar"><i id="boot-progress"></i></div>
+    <button class="boot-skip" id="boot-skip">Skip ›</button>
+  </div>
+</div>
 
 <header class="nav" id="top">
   <div class="container nav-inner">
     <a href="#home" class="brand" aria-label="Home"><span class="brand-mark">ME</span><span class="brand-text">Mohamed Elsayed</span></a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" aria-label="Switch color theme" title="Switch theme: cyan / green"><span class="dot-a"></span><span class="dot-b"></span></button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
     <nav class="nav-links">
       <a href="#about">About</a>
+      <a href="#network">Network</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#labs">Labs</a>
       <a href="#training">Training</a>
       <a href="#contact" class="btn btn-sm btn-accent">Contact</a>
     </nav>
@@ -35,34 +50,28 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="home">
+    <canvas id="net-bg" aria-hidden="true"></canvas>
     <div class="grid-bg" aria-hidden="true"></div>
-    <svg class="circuit" aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M0 80 H180 V160 H320 V60 H600"/>
-        <path d="M0 260 H120 V200 H260 V320 H460 V240 H600"/>
-        <path d="M380 0 V120 H520 V400"/>
-        <path d="M60 400 V330 H200"/>
-      </g>
-      <g fill="currentColor">
-        <circle cx="180" cy="80" r="4"/><circle cx="320" cy="160" r="4"/><circle cx="260" cy="200" r="4"/>
-        <circle cx="460" cy="320" r="4"/><circle cx="380" cy="120" r="4"/><circle cx="520" cy="120" r="4"/><circle cx="200" cy="330" r="4"/>
-      </g>
-    </svg>
     <div class="container hero-inner hero-grid">
       <div>
         <p class="eyebrow"><span class="dot"></span> Based in Khaitan, Kuwait</p>
         <h1>Mohamed Elsayed Mohamed</h1>
-        <p class="hero-role"><span id="typed" data-text="Junior System Administrator &amp; IT Support">Junior System Administrator &amp; IT Support</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-role"><span id="typed" data-text="System Administrator &amp; IT Support">System Administrator &amp; IT Support</span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero-lead">I keep offices connected — configuring routers and switches, setting up site networks, and troubleshooting hardware, software and connectivity issues so people can get on with their work.</p>
         <div class="hero-cta">
           <a href="assets/Mohamed_Elsayed_CV.pdf" class="btn btn-accent" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV (PDF)</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
-        <div class="terminal" aria-hidden="true">
-          <div><span class="p">mohamed@office-net:~$</span> ping 8.8.8.8</div>
-          <div class="c"># diagnose · isolate · fix · document</div>
-          <div><span class="p">mohamed@office-net:~$</span> tracert gateway  # network OK</div>
+
+        <!-- Interactive terminal -->
+        <div class="term" id="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>mohamed@portfolio: ~</span></div>
+          <div class="term-body" id="term-body" role="log" aria-live="polite"></div>
+          <form class="term-input" id="term-form" autocomplete="off">
+            <label for="term-in" class="p">guest@portfolio:~$</label>
+            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help' and press Enter" aria-label="Terminal command">
+          </form>
         </div>
       </div>
       <div class="hero-photo">
@@ -89,7 +98,7 @@
         <h2>Hands-on IT support for real offices.</h2>
       </div>
       <div class="about-body">
-        <p>Junior System Administrator and IT Support professional with solid networking knowledge and hands-on experience managing office networks, configuring routers and switches, and troubleshooting hardware, software, and connectivity issues on a construction project.</p>
+        <p>System Administrator and IT Support professional with solid networking knowledge and hands-on experience managing office networks, configuring routers and switches, and troubleshooting hardware, software, and connectivity issues on a construction project.</p>
         <p>Trained in CCNA, MCSA and Microsoft Azure Fundamentals (AZ-900), with practical Cisco IOS lab experience in IP addressing, subnetting, and router security. I hold a Bachelor of Management Information Systems (MIS) and bring a background in ERP administration and office operations.</p>
         <dl class="facts">
           <div><dt>Current role</dt><dd>Executive Secretary &amp; IT Support, Golden Engineering Group</dd></div>
@@ -103,17 +112,98 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section section-alt" id="experience">
+  <!-- NETWORK TOPOLOGY -->
+  <section class="section section-alt" id="network">
     <div class="container">
-      <p class="kicker">02 — Experience</p>
-      <h2>Work history</h2>
-      <ol class="timeline">
-        <li class="tl-item current reveal">
-          <div class="tl-date">Sep 2025 – Present <span class="badge">Current</span></div>
-          <div class="tl-card">
-            <h3>Executive Secretary &amp; IT Support</h3>
-            <p class="tl-company">Golden Engineering Group · Kuwait</p>
+      <p class="kicker">02 — Network</p>
+      <h2>The kind of network I keep running</h2>
+      <p class="sec-lead">A simplified view of a project site-office network: internet edge, router, core and rack switches, and the end devices people rely on every day. Hover or tap a device.</p>
+      <div class="topo-wrap reveal">
+        <svg class="topo" id="topo" viewBox="0 0 1000 440" role="img" aria-label="Animated office network diagram: Internet, router, core switch, rack switch, file server, PCs, IP phones and printers">
+          <defs>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="links">
+            <path id="l1" d="M150 220 H250"/>
+            <path id="l2" d="M330 220 H440"/>
+            <path id="l3" d="M520 220 C580 220 580 100 650 100"/>
+            <path id="l4" d="M520 220 C580 220 580 340 650 340"/>
+            <path id="l5" d="M730 100 C780 100 790 55 856 55"/>
+            <path id="l6" d="M730 100 C780 100 790 150 856 150"/>
+            <path id="l7" d="M520 220 H856"/>
+            <path id="l8" d="M730 340 C780 340 790 385 856 385"/>
+          </g>
+          <g class="packets">
+            <circle r="5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2.2s" begin="-0.6s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2.6s" begin="-1s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2.6s" begin="-1.4s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2s" begin="-2s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2s" begin="-2.3s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2.4s" begin="-1.7s" repeatCount="indefinite"><mpath href="#l7"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="2s" begin="-2.6s" repeatCount="indefinite"><mpath href="#l8"/></animateMotion></circle>
+          </g>
+          <g class="nodes">
+            <g class="node" tabindex="0" data-tip="Internet edge — ISP connection, DNS (8.8.8.8 / 1.1.1.1)" transform="translate(110 220)">
+              <path class="shape" d="M-38 12 a20 20 0 0 1 4-30 a26 26 0 0 1 46-6 a18 18 0 0 1 26 18 a14 14 0 0 1-6 18z"/>
+              <text y="44">Internet</text>
+            </g>
+            <g class="node" tabindex="0" data-tip="Router — configuration, DHCP scope, DNS, stable connectivity" transform="translate(290 220)">
+              <rect class="shape" x="-40" y="-22" width="80" height="44" rx="10"/>
+              <path class="ico" d="M-18 -4 l8-8 m-8 8 l8 8 M18 4 l-8-8 m8 8 l-8 8 M-18 -4 H0 M18 4 H0"/>
+              <text y="44">Router</text>
+            </g>
+            <g class="node core" tabindex="0" data-tip="Core switch (24-port) — switching, VLANs, uplinks to racks" transform="translate(480 220)">
+              <rect class="shape" x="-40" y="-22" width="80" height="44" rx="8"/>
+              <g class="ports"><rect x="-30" y="-6" width="8" height="6"/><rect x="-18" y="-6" width="8" height="6"/><rect x="-6" y="-6" width="8" height="6"/><rect x="6" y="-6" width="8" height="6"/><rect x="18" y="-6" width="8" height="6"/></g>
+              <text y="44">Core Switch</text>
+            </g>
+            <g class="node" tabindex="0" data-tip="Rack switch — site offices rack setup and linking between racks" transform="translate(690 100)">
+              <rect class="shape" x="-40" y="-22" width="80" height="44" rx="8"/>
+              <g class="ports"><rect x="-24" y="-6" width="8" height="6"/><rect x="-12" y="-6" width="8" height="6"/><rect x="0" y="-6" width="8" height="6"/><rect x="12" y="-6" width="8" height="6"/></g>
+              <text y="-32">Rack Switch</text>
+            </g>
+            <g class="node" tabindex="0" data-tip="Server — file sharing, shared folders, Windows Server skills" transform="translate(690 340)">
+              <rect class="shape" x="-26" y="-30" width="52" height="60" rx="6"/>
+              <path class="ico" d="M-16 -16 H16 M-16 -2 H16 M-16 12 H16"/>
+              <text y="50">Server</text>
+            </g>
+            <g class="node end" tabindex="0" data-tip="Workstations — install, configure, troubleshoot hardware & software" transform="translate(900 55)">
+              <rect class="shape" x="-44" y="-20" width="88" height="40" rx="6"/>
+              <text y="5" class="in">PCs</text>
+            </g>
+            <g class="node end" tabindex="0" data-tip="IP phones — IP phone connectivity through the network" transform="translate(900 150)">
+              <rect class="shape" x="-44" y="-20" width="88" height="40" rx="6"/>
+              <text y="5" class="in">IP Phones</text>
+            </g>
+            <g class="node end" tabindex="0" data-tip="Printers & scanners — network scanning, IP configuration, shared folders" transform="translate(900 220)">
+              <rect class="shape" x="-44" y="-20" width="88" height="40" rx="6"/>
+              <text y="5" class="in">Printers</text>
+            </g>
+            <g class="node end" tabindex="0" data-tip="Staff computers — diagnose and resolve network & device issues" transform="translate(900 385)">
+              <rect class="shape" x="-44" y="-20" width="88" height="40" rx="6"/>
+              <text y="5" class="in">Users</text>
+            </g>
+          </g>
+        </svg>
+        <div class="swipe-hint">← swipe to see the full network →</div>
+        <div class="topo-tip" id="topo-tip">Hover or tap a device to see what I do there.</div>
+      </div>
+      <p class="note">Simplified illustration — not an exact map of any specific site.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE AS SYSTEM LOG -->
+  <section class="section" id="experience">
+    <div class="container">
+      <p class="kicker">03 — Experience</p>
+      <h2>career.log</h2>
+      <div class="log" id="log">
+        <div class="log-bar"><i></i><i></i><i></i><span>tail -f /var/log/career.log</span></div>
+        <div class="log-body">
+
+          <article class="entry run reveal">
+            <div class="entry-head"><span class="ts">[2025-09 → now]</span><span class="lvl">RUN</span><span class="msg">Executive Secretary &amp; IT Support <em>@ Golden Engineering Group</em></span></div>
             <ul>
               <li>Manage and maintain the company's office network infrastructure, including router configuration, switch setup, and ensuring stable internet connectivity for all users.</li>
               <li>Set up and configured the IT network for the project's site offices (contractor and Public Authority for Housing Welfare offices) on the Al-Mutlaa Residential City Project (Al-Dahiya Center N6, Contract No. 1629), covering rack setup, switching, router configuration, and IP phone connectivity.</li>
@@ -122,13 +212,10 @@
               <li>Handle correspondence with a secure, organized digital archive; maintain correspondence and subcontractor logs.</li>
               <li>Prepare employee payroll, monitor attendance through the automated fingerprint system, and coordinate between project management and HR.</li>
             </ul>
-          </div>
-        </li>
-        <li class="tl-item reveal">
-          <div class="tl-date">Jan 2024 – Aug 2025</div>
-          <div class="tl-card">
-            <h3>Range Technician</h3>
-            <p class="tl-company">Diamond International Gen. Trad. &amp; Cont. Co. W.L.L</p>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-head"><span class="ts">[2024-01 → 2025-08]</span><span class="lvl ok">OK</span><span class="msg">Range Technician <em>@ Diamond International Gen. Trad. &amp; Cont. Co. W.L.L</em></span></div>
             <ul>
               <li>Supported U.S. Army live-fire training operations by maintaining and configuring the range's networked target systems and communication equipment.</li>
               <li>Performed routine inspections, connectivity checks, and functional testing of range devices to ensure full operational readiness.</li>
@@ -136,39 +223,60 @@
               <li>Executed network diagnostic utilities (ping, tracert) to trace connection paths, identify unreachable IP addresses, and isolate faults.</li>
               <li>Troubleshot and repaired hardware, wiring, and communication link failures to minimize downtime.</li>
             </ul>
-          </div>
-        </li>
-        <li class="tl-item reveal">
-          <div class="tl-date">Jun 2022 – Dec 2023</div>
-          <div class="tl-card">
-            <h3>Data Entry &amp; Odoo System Administrator</h3>
-            <p class="tl-company">Al-Moallim Markets Co.</p>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-head"><span class="ts">[2022-06 → 2023-12]</span><span class="lvl ok">OK</span><span class="msg">Data Entry &amp; Odoo System Administrator <em>@ Al-Moallim Markets Co.</em></span></div>
             <ul>
               <li>Administered the Odoo ERP system, maintaining accurate product, pricing, and inventory data, including promotions and expiration dates.</li>
               <li>Processed purchase and sales invoices, correcting discrepancies to enforce a unified pricing policy.</li>
               <li>Monitored inventory levels and stock movements, and reconciled physical stock with system records.</li>
             </ul>
-          </div>
-        </li>
-        <li class="tl-item reveal">
-          <div class="tl-date">Nov 2019 – May 2022</div>
-          <div class="tl-card">
-            <h3>HR &amp; Administrative Coordinator</h3>
-            <p class="tl-company">Qalyubia Water Company</p>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-head"><span class="ts">[2019-11 → 2022-05]</span><span class="lvl ok">OK</span><span class="msg">HR &amp; Administrative Coordinator <em>@ Qalyubia Water Company</em></span></div>
             <ul>
               <li>Managed employee payroll bank accounts, updates, and salary transfers.</li>
               <li>Handled employee vacations, documentation, and payments efficiently.</li>
             </ul>
-          </div>
-        </li>
-      </ol>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-head"><span class="ts">[2019-05]</span><span class="lvl lvl-edu">EDU</span><span class="msg">Bachelor of Management Information Systems (MIS)</span></div>
+          </article>
+
+          <div class="log-cursor"><span class="p">$</span> <span class="caret"></span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
+  <!-- SKILLS AS OSI STACK -->
+  <section class="section section-dark" id="skills">
     <div class="container">
-      <p class="kicker">03 — Projects</p>
+      <p class="kicker">04 — Skills</p>
+      <h2>Skills, layer by layer</h2>
+      <p class="sec-lead light">Mapped to the OSI model — from cables and racks up to servers, cloud and applications.</p>
+      <div class="osi">
+        <div class="layer reveal" style="--i:0"><div class="ln">Systems<br><small>&amp; Cloud</small></div><div class="lt"><span>MCSA (course)</span><span>Windows Server</span><span>Active Directory</span><span>Microsoft Azure Fundamentals – AZ-900 (course)</span></div></div>
+        <div class="layer reveal" style="--i:1"><div class="ln">L7–L5<br><small>Application</small></div><div class="lt"><span>Odoo ERP Administrator</span><span>Microsoft Office (Word, Excel, PowerPoint)</span><span>HTML · CSS · JavaScript</span><span>Node.js</span><span>Digital Archiving</span></div></div>
+        <div class="layer reveal" style="--i:2"><div class="ln">L4<br><small>Transport</small></div><div class="lt"><span>TCP/IP</span></div></div>
+        <div class="layer reveal" style="--i:3"><div class="ln">L3<br><small>Network</small></div><div class="lt"><span>CCNA (course)</span><span>Router Configuration</span><span>IP Addressing &amp; Subnetting</span><span>Router Security</span><span>Ping / Tracert Diagnostics</span></div></div>
+        <div class="layer reveal" style="--i:4"><div class="ln">L2<br><small>Data Link</small></div><div class="lt"><span>Switch Configuration</span><span>VLAN</span><span>Cisco Packet Tracer</span></div></div>
+        <div class="layer reveal" style="--i:5"><div class="ln">L1<br><small>Physical</small></div><div class="lt"><span>Rack Setup</span><span>Wiring &amp; Link Troubleshooting</span><span>IP Phones</span><span>Printers &amp; Scanners</span><span>Fingerprint Attendance Systems</span></div></div>
+      </div>
+      <div class="tools">
+        <div class="tool"><span>Arabic</span><div class="bar"><i style="--w:100%"></i></div><em>Native</em></div>
+        <div class="tool"><span>English</span><div class="bar"><i style="--w:70%"></i></div><em>B2</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABS & PROJECTS -->
+  <section class="section" id="labs">
+    <div class="container">
+      <p class="kicker">05 — Labs &amp; Projects</p>
       <h2>Featured project</h2>
       <article class="featured reveal">
         <div class="featured-tag">Current · Golden Engineering Group</div>
@@ -182,75 +290,57 @@
         </div>
       </article>
 
-      <h2 class="h2-sub">More projects</h2>
-      <div class="cards">
-        <article class="card"><span class="card-cat">Networking · Lab</span><h4>SOHO Network Setup</h4><p>Designed and configured a multi-device office network using Cisco Packet Tracer, implementing IP addressing, subnetting, and secure router setup.</p><p class="card-co">Cisco Packet Tracer</p></article>
-        <article class="card"><span class="card-cat">Web</span><h4>Web Application Design</h4><p>Developed a responsive multi-page web layout using HTML, CSS, JavaScript, and Node.js backend integration.</p><p class="card-co">HTML · CSS · JavaScript · Node.js</p></article>
-        <article class="card"><span class="card-cat">Systems · ERP</span><h4>Odoo ERP Administration</h4><p>Maintained product, pricing and inventory data and reconciled stock with system records.</p><p class="card-co">Al-Moallim Markets Co.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section section-dark" id="skills">
-    <div class="container">
-      <p class="kicker">04 — Skills</p>
-      <h2>Technical skills</h2>
-      <div class="skills-grid">
-        <div class="skill-box reveal">
-          <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 6.5h.01M6 17.5h.01M10 6.5h8M10 17.5h8"/></svg></div>
-          <h3>Networking</h3>
-          <ul>
-            <li>CCNA (course)</li>
-            <li>Router &amp; Switch Configuration</li>
-            <li>TCP/IP · VLAN</li>
-            <li>Cisco Packet Tracer</li>
-            <li>Diagnostics (Ping, Tracert)</li>
-          </ul>
-        </div>
-        <div class="skill-box reveal">
-          <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-          <h3>Systems &amp; ERP</h3>
-          <ul>
-            <li>MCSA (course)</li>
-            <li>Windows Server</li>
-            <li>Active Directory</li>
-            <li>Hardware &amp; Software Troubleshooting</li>
-            <li>Odoo ERP Administrator</li>
-          </ul>
-        </div>
-        <div class="skill-box reveal">
-          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg></div>
-          <h3>Cloud &amp; Web</h3>
-          <ul>
-            <li>Microsoft Azure Fundamentals (AZ-900, course)</li>
-            <li>HTML · CSS</li>
-            <li>JavaScript · Node.js</li>
-            <li>Web Design Principles</li>
-          </ul>
-        </div>
-        <div class="skill-box reveal">
-          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg></div>
-          <h3>Office &amp; Tools</h3>
-          <ul>
-            <li>Microsoft Office (Word, Excel, PowerPoint)</li>
-            <li>Digital Archiving</li>
-            <li>Fingerprint Attendance Systems</li>
-            <li>Printers, Scanners &amp; Shared Folders</li>
-          </ul>
-        </div>
-      </div>
-      <div class="tools">
-        <div class="tool"><span>Arabic</span><div class="bar"><i style="--w:100%"></i></div><em>Native</em></div>
-        <div class="tool"><span>English</span><div class="bar"><i style="--w:70%"></i></div><em>B2</em></div>
+      <h2 class="h2-sub">Labs</h2>
+      <div class="labs">
+        <article class="lab reveal">
+          <div class="lab-visual" aria-hidden="true">
+            <svg viewBox="0 0 300 150"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M150 40 V75 M150 75 L70 115 M150 75 L150 115 M150 75 L230 115"/></g>
+              <g class="lv-n"><rect x="125" y="20" width="50" height="26" rx="6"/><rect x="128" y="64" width="44" height="20" rx="4"/><rect x="50" y="108" width="40" height="26" rx="4"/><rect x="130" y="108" width="40" height="26" rx="4"/><rect x="210" y="108" width="40" height="26" rx="4"/></g>
+              <g class="lv-t"><text x="150" y="37">R1</text><text x="150" y="78">SW1</text><text x="70" y="125">PC</text><text x="150" y="125">PC</text><text x="230" y="125">PC</text></g></svg>
+          </div>
+          <div class="lab-body">
+            <span class="card-cat">Cisco Packet Tracer</span>
+            <h4>SOHO Network Setup</h4>
+            <p>Designed and configured a multi-device office network using Cisco Packet Tracer, implementing IP addressing, subnetting, and secure router setup.</p>
+            <div class="lab-tags"><span>IP Addressing</span><span>Subnetting</span><span>Router Security</span></div>
+          </div>
+        </article>
+        <article class="lab reveal">
+          <div class="lab-visual code" aria-hidden="true">
+<pre><span class="k">&lt;nav&gt;</span> responsive menu <span class="k">&lt;/nav&gt;</span>
+<span class="k">const</span> app = <span class="f">express</span>();
+app.<span class="f">get</span>(<span class="s">'/'</span>, render);
+<span class="c">// HTML · CSS · JS · Node.js</span></pre>
+          </div>
+          <div class="lab-body">
+            <span class="card-cat">Web</span>
+            <h4>Web Application Design</h4>
+            <p>Developed a responsive multi-page web layout using HTML, CSS, JavaScript, and Node.js backend integration.</p>
+            <div class="lab-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span></div>
+          </div>
+        </article>
+        <article class="lab reveal">
+          <div class="lab-visual erp" aria-hidden="true">
+            <div class="erp-row h"><span>Product</span><span>Price</span><span>Stock</span></div>
+            <div class="erp-row"><span>████████</span><span>██.█</span><span class="ok">✔ synced</span></div>
+            <div class="erp-row"><span>██████</span><span>█.██</span><span class="ok">✔ synced</span></div>
+            <div class="erp-row"><span>█████████</span><span>██.█</span><span class="ok">✔ synced</span></div>
+          </div>
+          <div class="lab-body">
+            <span class="card-cat">Systems · ERP</span>
+            <h4>Odoo ERP Administration</h4>
+            <p>Maintained product, pricing and inventory data and reconciled stock with system records.</p>
+            <div class="lab-tags"><span>Odoo</span><span>Inventory</span><span>Data Accuracy</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- TRAINING -->
-  <section class="section" id="training">
+  <section class="section section-alt" id="training">
     <div class="container">
-      <p class="kicker">05 — Training</p>
+      <p class="kicker">06 — Training</p>
       <h2>Education &amp; training courses</h2>
       <div class="edu reveal">
         <div class="edu-year">May 2019</div>
@@ -273,11 +363,25 @@
   <section class="section section-contact" id="contact">
     <div class="container contact">
       <div>
-        <p class="kicker">06 — Contact</p>
-        <h2>Let's work together.</h2>
-        <p class="contact-lead">Open to System Administration and IT Support opportunities in Kuwait.</p>
-        <a href="assets/Mohamed_Elsayed_CV.pdf" class="btn btn-accent" download>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV (PDF)</a>
+        <p class="kicker">07 — Contact</p>
+        <h2>Let's connect.</h2>
+        <div class="ssh reveal" id="ssh">
+          <div class="term-bar"><i></i><i></i><i></i><span>ssh</span></div>
+          <div class="ssh-body">
+            <div><span class="p">guest@web:~$</span> ssh mohamed@kuwait</div>
+            <div class="ssh-out" id="ssh-out">
+              <div class="dim">Connecting to mohamed@kuwait ...</div>
+              <div class="okc">Connection established ✔</div>
+              <div>Choose a channel:</div>
+            </div>
+            <div class="ssh-opts">
+              <a href="https://wa.me/96594010372" target="_blank" rel="noopener"><b>[1]</b> WhatsApp</a>
+              <a href="mailto:emooz461@gmail.com"><b>[2]</b> Email</a>
+              <a href="tel:+96594010372"><b>[3]</b> Call</a>
+              <a href="assets/Mohamed_Elsayed_CV.pdf" download><b>[4]</b> Download CV</a>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="contact-list">
         <a class="contact-item" href="tel:+96594010372">
@@ -299,7 +403,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>© <span id="year"></span> Mohamed Elsayed Mohamed · Junior System Administrator &amp; IT Support</p>
+    <p>© <span id="year"></span> Mohamed Elsayed Mohamed · System Administrator &amp; IT Support</p>
     <a href="#home" class="to-top">Back to top ↑</a>
   </div>
 </footer>
@@ -309,5 +413,6 @@
 </a>
 
 <script src="js/main.js"></script>
+<script src="js/it.js"></script>
 </body>
 </html>

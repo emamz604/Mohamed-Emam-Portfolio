@@ -4,8 +4,8 @@ Static website (HTML + CSS + JavaScript). No build step needed.
 
 ```
 index.html                    ← main page
-css/style.css                 ← design (Navy + Cyan)
-js/main.js                    ← mobile menu, project filters, animations
+css/style.css + css/it.css                 ← design (black theme, cyan/green switch)
+js/main.js + js/it.js                    ← mobile menu, project filters, animations
 assets/Mohamed_Elsayed_CV.pdf  ← CV used by the "Download CV" buttons
 assets/photo.jpg  ← profile photo (shown round)
 assets/favicon.svg
