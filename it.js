@@ -86,7 +86,7 @@
   /* ---------- Interactive terminal ---------- */
   var body = document.getElementById('term-body'), form = document.getElementById('term-form'), input = document.getElementById('term-in');
   if (body && form) {
-    var CV = 'assets/Mohamed_Elsayed_CV.pdf';
+    var cvLink = document.querySelector('a[download][href$=".pdf"]'); var CV = cvLink ? cvLink.getAttribute('href') : 'Mohamed_Elsayed_CV.pdf';
     var cmds = {
       help: function () { return out('Available commands:\n  <span class="hl">whoami</span>      who is this?\n  <span class="hl">skills</span>      technical skills\n  <span class="hl">experience</span>  work history\n  <span class="hl">courses</span>     training courses\n  <span class="hl">education</span>   degree\n  <span class="hl">contact</span>     phone & email\n  <span class="hl">cv</span>          download my CV\n  <span class="hl">whatsapp</span>    open WhatsApp\n  <span class="hl">theme</span>       switch cyan / green\n  <span class="hl">clear</span>       clear the screen'); },
       whoami: function () { return out('<span class="hl">Mohamed Elsayed Mohamed</span>\nSystem Administrator & IT Support · Khaitan, Kuwait'); },
